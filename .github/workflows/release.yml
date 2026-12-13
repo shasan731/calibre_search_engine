@@ -11,14 +11,27 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: {flutter-version: '3.50.1', channel: stable, cache: true}
       - run: flutter pub get
-      - run: flutter build apk --release && flutter build appbundle --release
+      - name: Build Android release with repository retry
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            flutter build apk --release && flutter build appbundle --release && exit 0
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 30))
+          done
       - uses: actions/upload-artifact@v4
         with: {name: android, path: "build/app/outputs/**/*.apk\nbuild/app/outputs/**/*.aab"}
   desktop:
-    strategy: {matrix: {os: [macos-14, windows-latest]}}
+    strategy:
+      fail-fast: false
+      matrix: {os: [macos-14, windows-latest]}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Install unzip on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with: {flutter-version: '3.50.1', channel: stable, cache: true}
       - run: flutter pub get
