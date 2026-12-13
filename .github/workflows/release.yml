@@ -1,0 +1,43 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions: {contents: write}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: '3.50.1', channel: stable, cache: true}
+      - run: flutter pub get
+      - run: flutter build apk --release && flutter build appbundle --release
+      - uses: actions/upload-artifact@v4
+        with: {name: android, path: "build/app/outputs/**/*.apk\nbuild/app/outputs/**/*.aab"}
+  desktop:
+    strategy: {matrix: {os: [macos-14, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: '3.50.1', channel: stable, cache: true}
+      - run: flutter pub get
+      - run: flutter build ${{ runner.os == 'macOS' && 'macos' || 'windows' }} --release
+      - name: Package macOS DMG
+        if: runner.os == 'macOS'
+        run: hdiutil create -volname "Calibre Search" -srcfolder build/macos/Build/Products/Release/calibre_search_engine.app -ov -format UDZO build/Calibre-Search-macOS.dmg
+      - name: Package Windows portable app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath build/Calibre-Search-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with: {name: "desktop-${{ runner.os }}", path: "build/Calibre-Search-macOS.dmg\nbuild/Calibre-Search-Windows.zip\nbuild/windows/x64/runner/Release/*.exe"}
+  publish:
+    needs: [android, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: artifacts}
+      - run: find artifacts -type f -exec sha256sum {} + > artifacts/SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with: {draft: true, files: "artifacts/**/*"}

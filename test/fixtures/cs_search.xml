@@ -1,0 +1,4 @@
+<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/">
+<entry><title>Dune</title><id>urn:uuid:dune</id><author><name>Frank Herbert</name></author><updated>2024-01-02</updated><dc:date>1965</dc:date>
+<link rel="http://opds-spec.org/acquisition" type="application/epub+zip" href="/get/epub/1/library" length="123"/><link rel="http://opds-spec.org/thumbnail" href="/get/thumb/1/library"/></entry>
+<link rel="next" href="/opds/search/dune?offset=30"/></feed>

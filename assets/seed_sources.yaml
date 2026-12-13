@@ -1,0 +1,1034 @@
+# Seed library sources - generated from live probes (2026-12-13).
+# adapter: auto => the app fingerprints the endpoint and picks an adapter.
+# platform_hint is a best-guess from probing; auth_kind 'digest' sources need credentials.
+# verify_tls false for https endpoints (these boxes typically use self-signed certs).
+sources:
+  - id: 149_129_32_194_9999
+    url: "http://149.129.32.194:9999/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 121_200_9_51_8083
+    url: "http://121.200.9.51:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 140_245_217_126_8083
+    url: "http://140.245.217.126:8083/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 103_154_55_16_8181
+    url: "http://103.154.55.16:8181/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 117_250_144_92_8086
+    url: "http://117.250.144.92:8086/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 144_202_8_32_8083
+    url: "http://144.202.8.32:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 144_34_243_224_8083
+    url: "http://144.34.243.224:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 129_146_142_58_8083
+    url: "http://129.146.142.58:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 114_248_8_57_8083
+    url: "http://114.248.8.57:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 136_49_163_220_8080
+    url: "http://136.49.163.220:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 108_181_216_26_8080
+    url: "http://108.181.216.26:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 104_189_251_138_8081
+    url: "http://104.189.251.138:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 164_92_65_234_8080
+    url: "http://164.92.65.234:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 108_217_130_20_8888
+    url: "http://108.217.130.20:8888/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 173_72_197_57_8081
+    url: "http://173.72.197.57:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 175_35_41_114_8081
+    url: "http://175.35.41.114:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 176_12_99_146_8123
+    url: "http://176.12.99.146:8123/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 189_1_223_253_8083
+    url: "http://189.1.223.253:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 117_172_230_214_8081
+    url: "http://117.172.230.214:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 154_20_27_220_8080
+    url: "http://154.20.27.220:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 100_37_13_21_9090
+    url: "http://100.37.13.21:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 158_101_90_252_8080
+    url: "http://158.101.90.252:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 173_73_227_179_9090
+    url: "http://173.73.227.179:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 172_117_169_60_9090
+    url: "http://172.117.169.60:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 152_230_141_217_84
+    url: "http://152.230.141.217:84/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 195_245_6_34_8080
+    url: "http://195.245.6.34:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 172_103_31_241_8080
+    url: "http://172.103.31.241:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 197_232_255_93_8083
+    url: "http://197.232.255.93:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 188_154_41_8
+    url: "http://188.154.41.8/"
+    adapter: auto
+    platform_hint: opds-generic
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 162_211_33_73_8081
+    url: "http://162.211.33.73:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 173_218_87_202_8081
+    url: "http://173.218.87.202:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 198_46_144_60_8083
+    url: "http://198.46.144.60:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 2_13_148_164_8080
+    url: "http://2.13.148.164:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 220_135_221_51_8083
+    url: "http://220.135.221.51:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 198_58_112_110_8080
+    url: "http://198.58.112.110:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 24_108_209_31_9999
+    url: "http://24.108.209.31:9999/"
+    adapter: auto
+    platform_hint: opds-generic
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 102_182_200_164
+    url: "http://102.182.200.164/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 216_213_191_2_8080
+    url: "http://216.213.191.2:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 199_19_105_168_6082
+    url: "http://199.19.105.168:6082/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 174_112_157_12_8081
+    url: "http://174.112.157.12:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 115_68_27_183_8080
+    url: "http://115.68.27.183:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 43_160_254_114_8083
+    url: "http://43.160.254.114:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 200_234_229_26_8080
+    url: "http://200.234.229.26:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 173_188_69_215_8004
+    url: "http://173.188.69.215:8004/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 38_55_193_137_8083
+    url: "http://38.55.193.137:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 109_91_131_57_9000
+    url: "http://109.91.131.57:9000/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: digest
+    verify_tls: true
+    enabled: true
+  - id: 100_37_131_35_8085
+    url: "http://100.37.131.35:8085/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 115_159_225_20_8083
+    url: "http://115.159.225.20:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 116_202_20_246_8080
+    url: "http://116.202.20.246:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 35_247_89_108
+    url: "http://35.247.89.108/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 100_37_131_35_8020
+    url: "http://100.37.131.35:8020/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 188_90_226_35_9999
+    url: "http://188.90.226.35:9999/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 181_43_156_86_8080
+    url: "http://181.43.156.86:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 31_165_142_231_8083
+    url: "http://31.165.142.231:8083/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 35_130_0_231_8081
+    url: "http://35.130.0.231:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 5_45_110_172_8083
+    url: "http://5.45.110.172:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 50_70_209_108_5000
+    url: "http://50.70.209.108:5000/"
+    adapter: auto
+    platform_hint: custom-json
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 204_111_163_115_8080
+    url: "http://204.111.163.115:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 45_27_32_193_9191
+    url: "http://45.27.32.193:9191/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 212_123_135_121_8080
+    url: "http://212.123.135.121:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 47_14_4_150_8081
+    url: "http://47.14.4.150:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 62_197_99_132_8083
+    url: "http://62.197.99.132:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 203_124_40_232_8080
+    url: "http://203.124.40.232:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 47_150_131_58_8080
+    url: "http://47.150.131.58:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 50_91_231_32_8081
+    url: "http://50.91.231.32:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 24_6_48_9_8090
+    url: "http://24.6.48.9:8090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 24_17_101_95_8080
+    url: "http://24.17.101.95:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 62_34_254_214_8076
+    url: "http://62.34.254.214:8076/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 188_157_97_3_8081
+    url: "http://188.157.97.3:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 24_23_183_79_83
+    url: "http://24.23.183.79:83/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 196_188_40_145_8080
+    url: "http://196.188.40.145:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 68_233_101_53_8080
+    url: "http://68.233.101.53:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 50_66_173_136_9090
+    url: "http://50.66.173.136:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 72_199_173_177_8083
+    url: "http://72.199.173.177:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 67_144_104_35_8080
+    url: "http://67.144.104.35:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 207_49_143_83_9090
+    url: "http://207.49.143.83:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 67_185_222_96
+    url: "http://67.185.222.96/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 73_142_200_99_8080
+    url: "http://73.142.200.99:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 46_29_166_71_9090
+    url: "http://46.29.166.71:9090/"
+    adapter: auto
+    platform_hint: opds-generic
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 45_33_23_43
+    url: "http://45.33.23.43/"
+    adapter: auto
+    platform_hint: opds-generic
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 69_218_221_117_8080
+    url: "http://69.218.221.117:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 65_90_11_61_8080
+    url: "http://65.90.11.61:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 66_110_246_39_8980
+    url: "http://66.110.246.39:8980/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 45_81_60_43_8080
+    url: "http://45.81.60.43:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 68_46_41_137_8080
+    url: "http://68.46.41.137:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 217_160_189_150_8081
+    url: "http://217.160.189.150:8081/"
+    adapter: auto
+    platform_hint: opds-generic
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 82_165_43_179_8083
+    url: "http://82.165.43.179:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 67_149_160_176_8080
+    url: "http://67.149.160.176:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 74_101_157_151_8080
+    url: "http://74.101.157.151:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 70_163_131_98_8080
+    url: "http://70.163.131.98:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 71_38_187_181_9090
+    url: "http://71.38.187.181:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 49_235_152_38_8082
+    url: "http://49.235.152.38:8082/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 78_134_57_119_8080
+    url: "http://78.134.57.119:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 79_9_112_123_8080
+    url: "http://79.9.112.123:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 73_209_47_206_9090
+    url: "http://73.209.47.206:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 76_68_141_62_5010
+    url: "http://76.68.141.62:5010/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 82_65_173_83_8083
+    url: "http://82.65.173.83:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 72_201_149_240_8080
+    url: "http://72.201.149.240:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 71_8_85_57_8080
+    url: "http://71.8.85.57:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 72_25_20_22_8080
+    url: "http://72.25.20.22:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 77_98_156_56_9081
+    url: "http://77.98.156.56:9081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 82_69_34_216_8080
+    url: "http://82.69.34.216:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 80_219_220_7_8080
+    url: "http://80.219.220.7:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 68_194_16_9_8010
+    url: "http://68.194.16.9:8010/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 73_222_27_44_9090
+    url: "http://73.222.27.44:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 92_152_96_140_8080
+    url: "http://92.152.96.140:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 85_146_108_181_8081
+    url: "http://85.146.108.181:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 90_103_217_116_8081
+    url: "http://90.103.217.116:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 93_51_1_105_8081
+    url: "http://93.51.1.105:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 93_144_28_56_8085
+    url: "http://93.144.28.56:8085/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 96_236_206_188_9000
+    url: "http://96.236.206.188:9000/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 82_213_247_61_5555
+    url: "http://82.213.247.61:5555/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 71_11_121_249_8080
+    url: "http://71.11.121.249:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 96_45_65_2_8080
+    url: "http://96.45.65.2:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 96_35_232_22_8080
+    url: "http://96.35.232.22:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 90_39_83_177_9090
+    url: "http://90.39.83.177:9090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 98_237_146_134_8081
+    url: "http://98.237.146.134:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: digest
+    verify_tls: true
+    enabled: true
+  - id: 119_28_17_177_8083
+    url: "https://119.28.17.177:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 97_81_105_192_18080
+    url: "http://97.81.105.192:18080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 99_247_26_195_8086
+    url: "http://99.247.26.195:8086/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 99_23_31_57_8081
+    url: "http://99.23.31.57:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 73_219_6_12_8080
+    url: "http://73.219.6.12:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 45_136_229_198_8083
+    url: "http://45.136.229.198:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 99_73_72_213_8080
+    url: "http://99.73.72.213:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 194_238_56_240
+    url: "https://194.238.56.240/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 83_151_201_92_82
+    url: "http://83.151.201.92:82/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 86_201_153_134_8085
+    url: "http://86.201.153.134:8085/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 8_24_215_229_8080
+    url: "http://8.24.215.229:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 141_195_181_122_8083
+    url: "https://141.195.181.122:8083/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 80_60_6_229_8083
+    url: "https://80.60.6.229:8083/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 217_154_62_80
+    url: "https://217.154.62.80/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 147_219_149_205
+    url: "https://147.219.149.205/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 181_188_249_150
+    url: "https://181.188.249.150/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 99_17_230_60_8081
+    url: "http://99.17.230.60:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 82_67_87_185_444
+    url: "https://82.67.87.185:444/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 99_249_130_93_8080
+    url: "http://99.249.130.93:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 97_83_100_5_8080
+    url: "http://97.83.100.5:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 104_131_175_196_8443
+    url: "https://104.131.175.196:8443/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 80_99_0_233_8081
+    url: "http://80.99.0.233:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 75_81_151_117_9000
+    url: "https://75.81.151.117:9000/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 78_194_211_25_8081
+    url: "http://78.194.211.25:8081/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 97_86_244_187_8080
+    url: "http://97.86.244.187:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 88_82_215_15_8443
+    url: "http://88.82.215.15:8443/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 98_225_73_202_8090
+    url: "http://98.225.73.202:8090/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 124_222_239_22
+    url: "https://124.222.239.22/"
+    adapter: auto
+    platform_hint: calibre-web
+    auth_kind: none
+    verify_tls: false
+    enabled: true
+  - id: 99_7_92_132_8080
+    url: "http://99.7.92.132:8080/"
+    adapter: auto
+    platform_hint: calibre-cs
+    auth_kind: none
+    verify_tls: true
+    enabled: true
+  - id: 98_32_140_36_8090
+    url: "http://98.32.140.36:8090/"
+    adapter: auto
+    platform_hint: opds-generic
+    auth_kind: none
+    verify_tls: true
+    enabled: true
