@@ -15,22 +15,22 @@ class CalibreApp extends StatelessWidget {
   final AppController controller;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    title: 'Calibre Search',
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xff5b4fc7),
-        brightness: Brightness.light,
-      ),
-      useMaterial3: true,
-    ),
-    darkTheme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xff8f83ff),
-        brightness: Brightness.dark,
-      ),
-      useMaterial3: true,
-    ),
-    home: SearchScreen(controller: controller),
-  );
+        debugShowCheckedModeBanner: false,
+        title: 'Calibre Search',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xff5b4fc7),
+            brightness: Brightness.light,
+          ),
+          useMaterial3: true,
+        ),
+        darkTheme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xff8f83ff),
+            brightness: Brightness.dark,
+          ),
+          useMaterial3: true,
+        ),
+        home: SearchScreen(controller: controller),
+      );
 }

@@ -13,8 +13,7 @@ class AdapterRegistry {
     Fingerprint? fp;
     if (explicit == null && source.platformHint == 'unknown')
       fp = await Fingerprinter(http).inspect(source);
-    final kind =
-        explicit ??
+    final kind = explicit ??
         (source.platformHint != 'unknown'
             ? source.platformHint
             : _wire(fp!.platform));
@@ -23,20 +22,20 @@ class AdapterRegistry {
       'calibre-web' => OpdsAdapter(source, http, PlatformKind.calibreWeb),
       'custom-json' => CustomJsonAdapter(source, http),
       'opds-generic' => OpdsAdapter(
-        source,
-        http,
-        PlatformKind.opdsGeneric,
-        searchTemplate: fp?.searchTemplate,
-      ),
+          source,
+          http,
+          PlatformKind.opdsGeneric,
+          searchTemplate: fp?.searchTemplate,
+        ),
       _ => null,
     };
   }
 
   String _wire(PlatformKind p) => switch (p) {
-    PlatformKind.calibreCs => 'calibre-cs',
-    PlatformKind.calibreWeb => 'calibre-web',
-    PlatformKind.customJson => 'custom-json',
-    PlatformKind.opdsGeneric => 'opds-generic',
-    PlatformKind.unknown => 'unknown',
-  };
+        PlatformKind.calibreCs => 'calibre-cs',
+        PlatformKind.calibreWeb => 'calibre-web',
+        PlatformKind.customJson => 'custom-json',
+        PlatformKind.opdsGeneric => 'opds-generic',
+        PlatformKind.unknown => 'unknown',
+      };
 }
