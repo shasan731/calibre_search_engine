@@ -16,8 +16,14 @@ class AppController extends ChangeNotifier {
   final SourceRepository repository;
   List<SourceConfig> sources = [];
   List<UnifiedBook> results = [];
+  final Map<String, String> nextPages = {};
+  final Map<String, String> searchErrors = {};
   final Map<String, SourceHealth> statuses = {};
   bool loading = true, searching = false, dedupe = true;
+  bool loadingMore = false;
+  String lastQuery = '';
+  int _searchVersion = 0;
+  SearchCoordinator? _coordinator;
   String? initializationError;
   Future<void> initialize() async {
     loading = true;
@@ -36,23 +42,59 @@ class AppController extends ChangeNotifier {
 
   Future<void> search(String query) async {
     if (query.trim().isEmpty) return;
+    final version = ++_searchVersion;
+    lastQuery = query.trim();
     results = [];
+    nextPages.clear();
+    searchErrors.clear();
     statuses.clear();
     searching = true;
     notifyListeners();
-    await for (final batch in SearchCoordinator(
-      AdapterRegistry(http),
-    ).search(query.trim(), sources)) {
+    _coordinator = SearchCoordinator(AdapterRegistry(http));
+    await for (final batch in _coordinator!.search(lastQuery, sources)) {
+      if (version != _searchVersion) return;
       statuses[batch.source.id] = batch.health;
-      if (dedupe) {
-        final keys = results.map((b) => b.dedupeKey).toSet();
-        results.addAll(batch.books.where((b) => !keys.contains(b.dedupeKey)));
-      } else {
-        results.addAll(batch.books);
+      if (batch.error != null) searchErrors[batch.source.id] = batch.error!;
+      if (batch.nextUrl != null) nextPages[batch.source.id] = batch.nextUrl!;
+      results.addAll(batch.books);
+      notifyListeners();
+    }
+    if (version != _searchVersion) return;
+    searching = false;
+    notifyListeners();
+  }
+
+  Future<void> loadMore() async {
+    if (loadingMore || searching || nextPages.isEmpty) return;
+    final version = _searchVersion;
+    final pending = Map<String, String>.from(nextPages);
+    nextPages.clear();
+    loadingMore = true;
+    notifyListeners();
+    final registry = AdapterRegistry(http);
+    for (final entry in pending.entries) {
+      if (version != _searchVersion) return;
+      final source = sources.where((s) => s.id == entry.key).firstOrNull;
+      if (source == null || !source.enabled) continue;
+      try {
+        final adapter = await registry.forSource(source);
+        final page = await adapter?.search(lastQuery, pageUrl: entry.value);
+        if (version != _searchVersion) return;
+        if (page != null) {
+          results.addAll(page.books);
+          if (page.nextUrl != null) nextPages[source.id] = page.nextUrl!;
+          statuses[source.id] = SourceHealth.ok;
+        }
+      } catch (error) {
+        if (version != _searchVersion) return;
+        statuses[source.id] = SourceHealth.degraded;
+        searchErrors[source.id] = '$error';
+        nextPages[source.id] = entry.value;
       }
       notifyListeners();
     }
-    searching = false;
+    if (version != _searchVersion) return;
+    loadingMore = false;
     notifyListeners();
   }
 

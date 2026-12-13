@@ -5,11 +5,13 @@ import 'circuit_breaker.dart';
 import 'models.dart';
 
 class SourceBatch {
-  const SourceBatch(this.source, this.books, this.health, {this.error});
+  const SourceBatch(this.source, this.books, this.health,
+      {this.error, this.nextUrl});
   final SourceConfig source;
   final List<UnifiedBook> books;
   final SourceHealth health;
   final String? error;
+  final String? nextUrl;
 }
 
 class SearchCoordinator {
@@ -47,7 +49,8 @@ class SearchCoordinator {
             } else {
               final page = await adapter.search(query);
               breaker.success();
-              controller.add(SourceBatch(source, page.books, SourceHealth.ok));
+              controller.add(SourceBatch(source, page.books, SourceHealth.ok,
+                  nextUrl: page.nextUrl));
             }
           } catch (e) {
             breaker.failure();

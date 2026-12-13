@@ -18,7 +18,8 @@
 ## Product and storage
 
 - Source configuration is stored with shared preferences. Password material is intentionally excluded from serialized configuration; the secure-storage dependency is reserved for the credential editor.
-- Deduplication uses normalized title plus first author and preserves the first progressively received match.
+- Result grouping uses normalized title plus first author but keeps every copy and format available in the detail screen. The best metadata copy is the primary card. Switching grouping off exposes each library copy separately.
+- Search keeps OPDS pagination links by source, offers explicit load more, and ignores results from an older query when a new search begins.
 - Downloads open with the operating system rather than being stored in-app, keeping ebook reading and file management outside v1.
 
 ## CI and distribution

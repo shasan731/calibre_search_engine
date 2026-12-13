@@ -9,6 +9,7 @@ A Flutter app for Android, macOS, and Windows that searches Calibre Content Serv
 - Progressive concurrent search, deduplication, typed source status, retries, and per-source circuit breakers.
 - Automatic platform detection when adding a source.
 - Book covers, metadata, formats, and external downloads.
+- Reader friendly results with best match ranking, title/author/date sorting, library and format filters, grouped copies with every download option preserved, and OPDS load more.
 - Per-source cleartext/self-signed TLS support.
 
 Only search libraries you are authorized to access. Library operators control their content and availability.
