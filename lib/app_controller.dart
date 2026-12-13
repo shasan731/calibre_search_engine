@@ -18,10 +18,20 @@ class AppController extends ChangeNotifier {
   List<UnifiedBook> results = [];
   final Map<String, SourceHealth> statuses = {};
   bool loading = true, searching = false, dedupe = true;
+  String? initializationError;
   Future<void> initialize() async {
-    sources = await repository.load();
-    loading = false;
+    loading = true;
+    initializationError = null;
     notifyListeners();
+    try {
+      sources = await repository.load();
+    } catch (error) {
+      initializationError = 'Could not load the bundled libraries: $error';
+      sources = [];
+    } finally {
+      loading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> search(String query) async {
@@ -69,6 +79,24 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<SourceHealth> checkSource(SourceConfig source) async {
+    statuses[source.id] = SourceHealth.checking;
+    notifyListeners();
+    try {
+      final adapter = await AdapterRegistry(http).forSource(source);
+      final health = adapter == null
+          ? SourceHealth.unsupported
+          : await adapter.healthCheck();
+      statuses[source.id] = health;
+      return health;
+    } catch (_) {
+      statuses[source.id] = SourceHealth.down;
+      return SourceHealth.down;
+    } finally {
+      notifyListeners();
+    }
+  }
+
   Future<void> remove(SourceConfig source) async {
     sources = sources.where((s) => s.id != source.id).toList();
     await repository.save(sources);
@@ -95,8 +123,17 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> reset() async {
-    sources = await repository.reset();
+    loading = true;
+    initializationError = null;
     notifyListeners();
+    try {
+      sources = await repository.reset();
+    } catch (error) {
+      initializationError = 'Could not restore bundled libraries: $error';
+    } finally {
+      loading = false;
+      notifyListeners();
+    }
   }
 
   void setDedupe(bool v) {

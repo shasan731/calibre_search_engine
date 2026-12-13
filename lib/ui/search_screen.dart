@@ -42,6 +42,32 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             body: controller.loading
                 ? const Center(child: CircularProgressIndicator())
+                : controller.initializationError != null
+                    ? Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 520),
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.error_outline, size: 52),
+                                const SizedBox(height: 16),
+                                Text(
+                                  controller.initializationError!,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 16),
+                                FilledButton.icon(
+                                  onPressed: controller.reset,
+                                  icon: const Icon(Icons.restore),
+                                  label: const Text('Restore bundled sources'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
                 : Column(
                     children: [
                       Padding(

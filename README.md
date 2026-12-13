@@ -4,7 +4,7 @@ A Flutter app for Android, macOS, and Windows that searches Calibre Content Serv
 
 ## Features
 
-- 147 seed libraries loaded on first launch; each can be disabled or removed.
+- 147 seed libraries loaded on first launch; each can be tested, disabled, removed, or restored in one tap.
 - Calibre CS path search, Calibre-Web query search, generic OPDS search-template discovery, and locally filtered JSON catalogs.
 - Progressive concurrent search, deduplication, typed source status, retries, and per-source circuit breakers.
 - Automatic platform detection when adding a source.
@@ -36,7 +36,7 @@ Tests use synthetic OPDS fixtures and do not contact public libraries.
 
 ## Releases and installation
 
-Push a tag such as `v1.0.0` to build Android APK/AAB, the macOS app, and the Windows portable executable. GitHub Actions creates a draft Release and includes SHA-256 checksums.
+Push a tag such as `v1.0.1` to build Android APK/AAB, an installable drag-to-Applications macOS DMG, and the Windows portable executable. GitHub Actions publishes the Release with SHA-256 checksums after validating every package.
 
 - Android: enable installation from the browser/file manager, then open the APK. The AAB is intended for store distribution.
 - macOS: unsigned/ad-hoc output may require Control-click → Open. Production distribution should add Apple signing/notarization to the workflow.

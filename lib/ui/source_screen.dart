@@ -6,6 +6,37 @@ import '../core/models.dart';
 class SourceScreen extends StatelessWidget {
   const SourceScreen({super.key, required this.controller});
   final AppController controller;
+
+  Future<void> _check(BuildContext context, SourceConfig source) async {
+    final health = await controller.checkSource(source);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${source.displayName}: ${health.name}')),
+    );
+  }
+
+  Future<void> _remove(BuildContext context, SourceConfig source) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Remove source?'),
+        content: Text(
+          '${source.displayName} will be removed from this device. You can add it again later.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await controller.remove(source);
+  }
   Future<void> _credentials(BuildContext context, SourceConfig source) async {
     final user = TextEditingController(text: source.username),
         pass = TextEditingController();
@@ -141,42 +172,74 @@ class SourceScreen extends StatelessWidget {
             icon: const Icon(Icons.add),
             label: const Text('Add source'),
           ),
-          body: ListView.builder(
-            itemCount: controller.sources.length,
-            itemBuilder: (_, i) {
-              final s = controller.sources[i];
-              final health = controller.statuses[s.id];
-              return ListTile(
-                leading: Icon(
-                  health == null
-                      ? Icons.cloud_outlined
-                      : health.name == 'ok'
-                          ? Icons.check_circle
-                          : Icons.error_outline,
+          body: controller.sources.isEmpty
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.dns_outlined, size: 52),
+                      const SizedBox(height: 12),
+                      const Text('No library sources configured'),
+                      const SizedBox(height: 12),
+                      FilledButton.icon(
+                        onPressed: controller.reset,
+                        icon: const Icon(Icons.restore),
+                        label: const Text('Restore 147 bundled sources'),
+                      ),
+                    ],
+                  ),
+                )
+              : ListView.builder(
+                  itemCount: controller.sources.length,
+                  itemBuilder: (_, i) {
+                    final s = controller.sources[i];
+                    final health = controller.statuses[s.id];
+                    return ListTile(
+                      leading: Icon(
+                        health == null
+                            ? Icons.cloud_outlined
+                            : health.name == 'ok'
+                                ? Icons.check_circle
+                                : Icons.error_outline,
+                      ),
+                      title: Text(s.displayName),
+                      subtitle: Text('${s.platformHint} · ${s.url}'),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: 'Test connection',
+                            icon: health == SourceHealth.checking
+                                ? const SizedBox.square(
+                                    dimension: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Icon(Icons.monitor_heart_outlined),
+                            onPressed: health == SourceHealth.checking
+                                ? null
+                                : () => _check(context, s),
+                          ),
+                          IconButton(
+                            tooltip: 'Credentials',
+                            icon: const Icon(Icons.key_outlined),
+                            onPressed: () => _credentials(context, s),
+                          ),
+                          Switch(
+                            value: s.enabled,
+                            onChanged: (v) => controller.toggle(s, v),
+                          ),
+                          IconButton(
+                            tooltip: 'Remove source',
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () => _remove(context, s),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
-                title: Text(s.displayName),
-                subtitle: Text('${s.platformHint} · ${s.url}'),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      tooltip: 'Credentials',
-                      icon: const Icon(Icons.key_outlined),
-                      onPressed: () => _credentials(context, s),
-                    ),
-                    Switch(
-                      value: s.enabled,
-                      onChanged: (v) => controller.toggle(s, v),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () => controller.remove(s),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
         ),
       );
 }

@@ -19,6 +19,12 @@ jobs:
             if [ "$attempt" -eq 3 ]; then exit 1; fi
             sleep $((attempt * 30))
           done
+      - name: Verify Android packages and bundled sources
+        shell: bash
+        run: |
+          test -s build/app/outputs/flutter-apk/app-release.apk
+          test -s build/app/outputs/bundle/release/app-release.aab
+          unzip -l build/app/outputs/flutter-apk/app-release.apk | grep 'assets/flutter_assets/assets/seed_sources.yaml'
       - uses: actions/upload-artifact@v4
         with: {name: android, path: "build/app/outputs/**/*.apk\nbuild/app/outputs/**/*.aab"}
   desktop:
@@ -38,11 +44,26 @@ jobs:
       - run: flutter build ${{ runner.os == 'macOS' && 'macos' || 'windows' }} --release
       - name: Package macOS DMG
         if: runner.os == 'macOS'
-        run: hdiutil create -volname "Calibre Search" -srcfolder build/macos/Build/Products/Release/calibre_search_engine.app -ov -format UDZO build/Calibre-Search-macOS.dmg
+        shell: bash
+        run: |
+          app="build/macos/Build/Products/Release/calibre_search_engine.app"
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          mkdir -p build/dmg-stage
+          ditto "$app" "build/dmg-stage/Calibre Search.app"
+          ln -s /Applications "build/dmg-stage/Applications"
+          hdiutil create -volname "Calibre Search" -srcfolder build/dmg-stage -ov -format UDZO build/Calibre-Search-macOS.dmg
+          hdiutil verify build/Calibre-Search-macOS.dmg
       - name: Package Windows portable app
         if: runner.os == 'Windows'
         shell: pwsh
         run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath build/Calibre-Search-Windows.zip
+      - name: Verify Windows package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Test-Path build/windows/x64/runner/Release/calibre_search_engine.exe)) { throw "Windows executable missing" }
+          if ((Get-Item build/Calibre-Search-Windows.zip).Length -lt 1MB) { throw "Windows package is unexpectedly small" }
       - uses: actions/upload-artifact@v4
         with: {name: "desktop-${{ runner.os }}", path: "build/Calibre-Search-macOS.dmg\nbuild/Calibre-Search-Windows.zip\nbuild/windows/x64/runner/Release/*.exe"}
   publish:
@@ -53,4 +74,7 @@ jobs:
         with: {path: artifacts}
       - run: find artifacts -type f -exec sha256sum {} + > artifacts/SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
-        with: {draft: true, files: "artifacts/**/*"}
+        with:
+          draft: false
+          generate_release_notes: true
+          files: "artifacts/**/*"

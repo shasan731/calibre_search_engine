@@ -5,6 +5,7 @@
 - Flutter is retained as required: one native HTTP-capable codebase covers Android 8+, macOS 12+, and Windows 10+.
 - Flutter 3.50.1 is pinned in CI. Platform runners are committed so networking policy and minimum operating-system settings are reproducible.
 - The provided 147-source YAML is bundled unchanged and copied into editable local preferences on first launch.
+- Seed parsing is release-tested for exactly 147 unique, enabled, structurally valid URLs. A versioned migration and visible restore action recover missing or corrupt local source state.
 
 ## Networking and adapters
 
@@ -25,6 +26,7 @@
 - Pull requests run formatting, analysis, unit/widget tests, and an Android debug build. Main additionally smoke-builds both desktop targets.
 - `v*` tags build release outputs on all three operating systems, calculate checksums, and create a draft GitHub Release.
 - Builds are unsigned by default. The README documents Android sideloading, Gatekeeper, and SmartScreen behavior.
+- macOS release builds receive an ad-hoc signature, outbound-network sandbox entitlement, DMG verification, and a standard Applications shortcut. Production Developer ID notarization still requires Apple credentials.
 
 ## Known limitations for the first delivery
 
