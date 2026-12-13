@@ -10,8 +10,8 @@ import 'sources/source_repository.dart';
 
 class AppController extends ChangeNotifier {
   AppController({HttpService? http, SourceRepository? repository})
-      : http = http ?? NativeHttpService(),
-        repository = repository ?? SourceRepository();
+    : http = http ?? NativeHttpService(),
+      repository = repository ?? SourceRepository();
   final HttpService http;
   final SourceRepository repository;
   List<SourceConfig> sources = [];
@@ -56,12 +56,12 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<Fingerprint> detect(String url) => Fingerprinter(http)
-      .inspect(SourceConfig(id: 'probe', url: _normalized(url)));
+  Future<Fingerprint> detect(String url) =>
+      Fingerprinter(http)
+          .inspect(SourceConfig(id: 'probe', url: _normalized(url)));
   Future<void> add(String url, Fingerprint fp) async {
     final normalized = _normalized(url);
-    final id = Uri.parse(normalized)
-        .authority
+    final id = Uri.parse(normalized).authority
         .replaceAll(RegExp(r'[^a-zA-Z0-9]+'), '_');
     sources = [
       ...sources,
@@ -148,10 +148,10 @@ class AppController extends ChangeNotifier {
   }
 
   String _wire(PlatformKind p) => switch (p) {
-        PlatformKind.calibreCs => 'calibre-cs',
-        PlatformKind.calibreWeb => 'calibre-web',
-        PlatformKind.customJson => 'custom-json',
-        PlatformKind.opdsGeneric => 'opds-generic',
-        PlatformKind.unknown => 'unknown',
-      };
+    PlatformKind.calibreCs => 'calibre-cs',
+    PlatformKind.calibreWeb => 'calibre-web',
+    PlatformKind.customJson => 'custom-json',
+    PlatformKind.opdsGeneric => 'opds-generic',
+    PlatformKind.unknown => 'unknown',
+  };
 }

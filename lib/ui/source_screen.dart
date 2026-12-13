@@ -37,6 +37,7 @@ class SourceScreen extends StatelessWidget {
     );
     if (confirmed == true) await controller.remove(source);
   }
+
   Future<void> _credentials(BuildContext context, SourceConfig source) async {
     final user = TextEditingController(text: source.username),
         pass = TextEditingController();
@@ -155,91 +156,91 @@ class SourceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: controller,
-        builder: (_, __) => Scaffold(
-          appBar: AppBar(
-            title: Text('Sources (${controller.sources.length})'),
-            actions: [
-              IconButton(
-                tooltip: 'Reset seeds',
-                onPressed: controller.reset,
-                icon: const Icon(Icons.restore),
+    animation: controller,
+    builder: (_, __) => Scaffold(
+      appBar: AppBar(
+        title: Text('Sources (${controller.sources.length})'),
+        actions: [
+          IconButton(
+            tooltip: 'Reset seeds',
+            onPressed: controller.reset,
+            icon: const Icon(Icons.restore),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _add(context),
+        icon: const Icon(Icons.add),
+        label: const Text('Add source'),
+      ),
+      body: controller.sources.isEmpty
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.dns_outlined, size: 52),
+                  const SizedBox(height: 12),
+                  const Text('No library sources configured'),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: controller.reset,
+                    icon: const Icon(Icons.restore),
+                    label: const Text('Restore 147 bundled sources'),
+                  ),
+                ],
               ),
-            ],
-          ),
-          floatingActionButton: FloatingActionButton.extended(
-            onPressed: () => _add(context),
-            icon: const Icon(Icons.add),
-            label: const Text('Add source'),
-          ),
-          body: controller.sources.isEmpty
-              ? Center(
-                  child: Column(
+            )
+          : ListView.builder(
+              itemCount: controller.sources.length,
+              itemBuilder: (_, i) {
+                final s = controller.sources[i];
+                final health = controller.statuses[s.id];
+                return ListTile(
+                  leading: Icon(
+                    health == null
+                        ? Icons.cloud_outlined
+                        : health.name == 'ok'
+                        ? Icons.check_circle
+                        : Icons.error_outline,
+                  ),
+                  title: Text(s.displayName),
+                  subtitle: Text('${s.platformHint} · ${s.url}'),
+                  trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.dns_outlined, size: 52),
-                      const SizedBox(height: 12),
-                      const Text('No library sources configured'),
-                      const SizedBox(height: 12),
-                      FilledButton.icon(
-                        onPressed: controller.reset,
-                        icon: const Icon(Icons.restore),
-                        label: const Text('Restore 147 bundled sources'),
+                      IconButton(
+                        tooltip: 'Test connection',
+                        icon: health == SourceHealth.checking
+                            ? const SizedBox.square(
+                                dimension: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.monitor_heart_outlined),
+                        onPressed: health == SourceHealth.checking
+                            ? null
+                            : () => _check(context, s),
+                      ),
+                      IconButton(
+                        tooltip: 'Credentials',
+                        icon: const Icon(Icons.key_outlined),
+                        onPressed: () => _credentials(context, s),
+                      ),
+                      Switch(
+                        value: s.enabled,
+                        onChanged: (v) => controller.toggle(s, v),
+                      ),
+                      IconButton(
+                        tooltip: 'Remove source',
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () => _remove(context, s),
                       ),
                     ],
                   ),
-                )
-              : ListView.builder(
-                  itemCount: controller.sources.length,
-                  itemBuilder: (_, i) {
-                    final s = controller.sources[i];
-                    final health = controller.statuses[s.id];
-                    return ListTile(
-                      leading: Icon(
-                        health == null
-                            ? Icons.cloud_outlined
-                            : health.name == 'ok'
-                                ? Icons.check_circle
-                                : Icons.error_outline,
-                      ),
-                      title: Text(s.displayName),
-                      subtitle: Text('${s.platformHint} · ${s.url}'),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            tooltip: 'Test connection',
-                            icon: health == SourceHealth.checking
-                                ? const SizedBox.square(
-                                    dimension: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : const Icon(Icons.monitor_heart_outlined),
-                            onPressed: health == SourceHealth.checking
-                                ? null
-                                : () => _check(context, s),
-                          ),
-                          IconButton(
-                            tooltip: 'Credentials',
-                            icon: const Icon(Icons.key_outlined),
-                            onPressed: () => _credentials(context, s),
-                          ),
-                          Switch(
-                            value: s.enabled,
-                            onChanged: (v) => controller.toggle(s, v),
-                          ),
-                          IconButton(
-                            tooltip: 'Remove source',
-                            icon: const Icon(Icons.delete_outline),
-                            onPressed: () => _remove(context, s),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-        ),
-      );
+                );
+              },
+            ),
+    ),
+  );
 }

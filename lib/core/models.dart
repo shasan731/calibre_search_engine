@@ -37,43 +37,42 @@ class SourceConfig {
     bool? verifyTls,
     bool? enabled,
     int? timeoutMs,
-  }) =>
-      SourceConfig(
-        id: id,
-        url: url,
-        name: name ?? this.name,
-        adapter: adapter ?? this.adapter,
-        platformHint: platformHint,
-        authKind: authKind ?? this.authKind,
-        username: username ?? this.username,
-        verifyTls: verifyTls ?? this.verifyTls,
-        enabled: enabled ?? this.enabled,
-        timeoutMs: timeoutMs ?? this.timeoutMs,
-      );
+  }) => SourceConfig(
+    id: id,
+    url: url,
+    name: name ?? this.name,
+    adapter: adapter ?? this.adapter,
+    platformHint: platformHint,
+    authKind: authKind ?? this.authKind,
+    username: username ?? this.username,
+    verifyTls: verifyTls ?? this.verifyTls,
+    enabled: enabled ?? this.enabled,
+    timeoutMs: timeoutMs ?? this.timeoutMs,
+  );
   Map<String, Object?> toJson() => {
-        'id': id,
-        'url': url,
-        'name': name,
-        'adapter': adapter,
-        'platform_hint': platformHint,
-        'auth_kind': authKind,
-        'username': username,
-        'verify_tls': verifyTls,
-        'enabled': enabled,
-        'timeout_ms': timeoutMs,
-      };
+    'id': id,
+    'url': url,
+    'name': name,
+    'adapter': adapter,
+    'platform_hint': platformHint,
+    'auth_kind': authKind,
+    'username': username,
+    'verify_tls': verifyTls,
+    'enabled': enabled,
+    'timeout_ms': timeoutMs,
+  };
   factory SourceConfig.fromMap(Map map) => SourceConfig(
-        id: '${map['id']}',
-        url: '${map['url']}',
-        name: map['name'] as String?,
-        adapter: '${map['adapter'] ?? 'auto'}',
-        platformHint: '${map['platform_hint'] ?? 'unknown'}',
-        authKind: '${map['auth_kind'] ?? 'none'}',
-        username: map['username'] as String?,
-        verifyTls: map['verify_tls'] != false,
-        enabled: map['enabled'] != false,
-        timeoutMs: (map['timeout_ms'] as num?)?.toInt() ?? 20000,
-      );
+    id: '${map['id']}',
+    url: '${map['url']}',
+    name: map['name'] as String?,
+    adapter: '${map['adapter'] ?? 'auto'}',
+    platformHint: '${map['platform_hint'] ?? 'unknown'}',
+    authKind: '${map['auth_kind'] ?? 'none'}',
+    username: map['username'] as String?,
+    verifyTls: map['verify_tls'] != false,
+    enabled: map['enabled'] != false,
+    timeoutMs: (map['timeout_ms'] as num?)?.toInt() ?? 20000,
+  );
 }
 
 class BookFormat {

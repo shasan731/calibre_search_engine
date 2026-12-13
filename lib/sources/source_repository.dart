@@ -44,16 +44,18 @@ class SourceRepository {
     if (document is! YamlMap || document['sources'] is! YamlList) {
       throw const FormatException('Expected a YAML sources list.');
     }
-    return (document['sources'] as YamlList).map((entry) {
-      if (entry is! YamlMap) {
-        throw const FormatException('Every source must be a map.');
-      }
-      return SourceConfig.fromMap(
-        Map<String, Object?>.fromEntries(
-          entry.entries.map((item) => MapEntry('${item.key}', item.value)),
-        ),
-      );
-    }).toList(growable: false);
+    return (document['sources'] as YamlList)
+        .map((entry) {
+          if (entry is! YamlMap) {
+            throw const FormatException('Every source must be a map.');
+          }
+          return SourceConfig.fromMap(
+            Map<String, Object?>.fromEntries(
+              entry.entries.map((item) => MapEntry('${item.key}', item.value)),
+            ),
+          );
+        })
+        .toList(growable: false);
   }
 
   Future<void> save(List<SourceConfig> sources) async {

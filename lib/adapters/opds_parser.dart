@@ -30,8 +30,8 @@ class OpdsParser {
           if (rel.contains('acquisition')) {
             final mime = link.getAttribute('type') ?? '';
             final title = link.getAttribute('title');
-            final format =
-                (title ?? mime.split('/').last.split('+').first).toLowerCase();
+            final format = (title ?? mime.split('/').last.split('+').first)
+                .toLowerCase();
             formats.add(
               BookFormat(
                 format: format,

@@ -23,7 +23,7 @@ abstract interface class HttpService {
 
 class NativeHttpService implements HttpService {
   NativeHttpService({this.retries = 2, FlutterSecureStorage? secureStorage})
-      : secureStorage = secureStorage ?? const FlutterSecureStorage();
+    : secureStorage = secureStorage ?? const FlutterSecureStorage();
   final int retries;
   final FlutterSecureStorage secureStorage;
   @override
@@ -32,8 +32,9 @@ class NativeHttpService implements HttpService {
     for (var attempt = 0; attempt <= retries; attempt++) {
       final client = HttpClient()
         ..connectionTimeout = Duration(milliseconds: source.timeoutMs)
-        ..badCertificateCallback =
-            source.verifyTls ? null : (_, __, ___) => true;
+        ..badCertificateCallback = source.verifyTls
+            ? null
+            : (_, __, ___) => true;
       try {
         var request = await client
             .getUrl(uri)
@@ -52,8 +53,8 @@ class NativeHttpService implements HttpService {
           );
         }
         var response = await request.close().timeout(
-              Duration(milliseconds: source.timeoutMs),
-            );
+          Duration(milliseconds: source.timeoutMs),
+        );
         if (response.statusCode == 401 &&
             source.authKind == 'digest' &&
             source.username != null &&
@@ -71,8 +72,8 @@ class NativeHttpService implements HttpService {
               _digest(challenge, source.username!, password, uri),
             );
             response = await request.close().timeout(
-                  Duration(milliseconds: source.timeoutMs),
-                );
+              Duration(milliseconds: source.timeoutMs),
+            );
           }
         }
         final body = await response.transform(utf8.decoder).join();

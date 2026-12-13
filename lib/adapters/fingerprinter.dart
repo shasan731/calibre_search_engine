@@ -12,7 +12,8 @@ class Fingerprinter {
     } catch (_) {}
     final server = root?.headers['server'] ?? '';
     final body = root?.body ?? '';
-    final calibreCs = server.toLowerCase().contains('calibre') ||
+    final calibreCs =
+        server.toLowerCase().contains('calibre') ||
         body.contains('calibre.appcache');
     try {
       opds = await http.get(source, Uri.parse(source.url).resolve('opds'));
@@ -31,7 +32,8 @@ class Fingerprinter {
         version: server,
         degraded: opds == null,
       );
-    final isWeb = body.toLowerCase().contains('calibre-web') ||
+    final isWeb =
+        body.toLowerCase().contains('calibre-web') ||
         (opds?.body.contains('janeczku/calibre-web') ?? false);
     if (isWeb) return const Fingerprint(PlatformKind.calibreWeb);
     try {
