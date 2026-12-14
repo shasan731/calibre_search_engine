@@ -43,21 +43,25 @@ List<BookGroup> arrangeBooks(
   groups.sort((a, b) {
     final left = a.primary, right = b.primary;
     final comparison = switch (sort) {
-      BookSort.title => left.title.toLowerCase().compareTo(right.title.toLowerCase()),
-      BookSort.author => (left.authors.firstOrNull ?? '').toLowerCase()
+      BookSort.title =>
+        left.title.toLowerCase().compareTo(right.title.toLowerCase()),
+      BookSort.author => (left.authors.firstOrNull ?? '')
+          .toLowerCase()
           .compareTo((right.authors.firstOrNull ?? '').toLowerCase()),
-      BookSort.newest => (right.publishedDate ?? '')
-          .compareTo(left.publishedDate ?? ''),
+      BookSort.newest =>
+        (right.publishedDate ?? '').compareTo(left.publishedDate ?? ''),
       BookSort.relevance => _rank(right, needle).compareTo(_rank(left, needle)),
     };
-    return comparison != 0 ? comparison :
-        left.title.toLowerCase().compareTo(right.title.toLowerCase());
+    return comparison != 0
+        ? comparison
+        : left.title.toLowerCase().compareTo(right.title.toLowerCase());
   });
   return groups;
 }
 
 UnifiedBook _bestCopy(List<UnifiedBook> copies) {
-  final sorted = [...copies]..sort((a, b) => _quality(b).compareTo(_quality(a)));
+  final sorted = [...copies]
+    ..sort((a, b) => _quality(b).compareTo(_quality(a)));
   return sorted.first;
 }
 
