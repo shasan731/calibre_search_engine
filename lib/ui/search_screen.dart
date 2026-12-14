@@ -26,6 +26,10 @@ class _SearchScreenState extends State<SearchScreen> {
 
   void submit() {
     FocusScope.of(context).unfocus();
+    setState(() {
+      sourceFilter = null;
+      formatFilter = null;
+    });
     widget.controller.search(query.text);
   }
 
